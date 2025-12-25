@@ -37,3 +37,4 @@ def save_fine_report(genre_totals, severe_books):
 genre_totals, severe_books = analyze_fines("overdue_log.txt")
 
 save_fine_report(genre_totals, severe_books)        
+
