@@ -4,7 +4,7 @@ def analyze_fines(filename):
     with open(filename, "r") as file:
          for line in file:
             line = line.strip()
-            if not line:
+            if line == "":
                  continue
             parts = line.split(",")
             if len(parts) == 4:
@@ -17,7 +17,7 @@ def analyze_fines(filename):
                    genre_total[genre] = genre_total.get(genre, 0) + total
                    if days > 30:
                        books.append((title, days))       
-               except (ValueError, IndexError):
+               except ValueError:
                    continue
          return genre_total, books       
 
@@ -35,4 +35,5 @@ def save_fine_report(genre_totals, severe_books):
 
 
 genre_totals, severe_books = analyze_fines("overdue_log.txt")
+
 save_fine_report(genre_totals, severe_books)        
